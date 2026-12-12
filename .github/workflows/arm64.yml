@@ -1,0 +1,28 @@
+name: ARM64 环境验证
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+permissions:
+  contents: read
+
+jobs:
+  arm64-check:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: 确认架构与资源
+        run: |
+          uname -a
+          uname -m
+          nproc
+          free -h
+          df -h /
+      - name: 安装常用工具
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq zip unzip file >/dev/null
+          echo "tools ready"
